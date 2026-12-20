@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f5fa"><title>全球卡牌交易平台｜资料库 V4.0 · TCGplayer 库存 CSV 有重复 SKU，跳过后会保留其中一行吗？</title><link rel="stylesheet" href="/library/atlas-zine-4a29bf9a6a691d3b.css"></head>
+<body class="kind-story"><a class="skip" href="#main">跳到正文</a><header class="mast"><div class="frame"><a class="brand" href="/"><span class="dex-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg></span><span>卡牌市场图鉴</span></a><span class="edition">PTCG · DEX</span><nav aria-label="网站导航"><a href="/">首页</a><a href="/library/updates.html">更新</a><a href="/library/topics.html">专题</a><a href="/library/catalog.html">平台</a></nav></div></header><main id="main" class="frame paper-wrap reading">
+
+
+<section class="page-intro"><p class="eyebrow">平台机制 · <time datetime="2026-12-21T00:00:00+08:00">2026 年 12 月 21 日</time></p><h1>TCGplayer 库存 CSV 有重复 SKU，跳过后会保留其中一行吗？</h1><p>不会自动选一行，也不会合计库存增量。跳过重复项会将重复组排除，剩余项目继续校验。</p></section>
+<section class="panel"><h2>看 TCGplayer ID，不看卡名</h2><p>在 Level 4 卖家的 Pricing 页面导入库存 CSV 时，平台不接受同一个 TCGplayer ID 在文件里出现多次。这里的 ID 是用来匹配商品的 SKU。两行都叫同一个卡名，不一定重复；反过来，同一个 ID 即使两行写了不同的价格或增量，仍然是重复。</p></section>
+<section class="panel"><h2>点「忽略重复」不会替你合并</h2><p>官方帮助说明，选择忽略重复项并继续，会将重复行排除，再校验其余记录。举个模拟例子：A 的两行分别要加 2 张和 3 张，B 的一行要加 1 张。若忽略重复，A 不会加 2、3 或 5 张；只有 B 留在后续校验里。若确实要给 A 加 5 张，先核对两行是否来自不同的入库，而不是同一批库存被录了两遍，再决定合并后的增量。</p></section>
+<section class="panel"><h2>拿到重复项清单，修完再核对上架</h2><p>平台可单独下载重复行。修正时同时核对 SKU、数量增量和 Marketplace 价格。导入的更新先保存到 Staged，推进到 Live 才会上到线上。不要把「校验通过」当作「所有 SKU 已更新」；跳过的重复组根本没进这次更新。本文依据公开帮助和模拟例子，未登录卖家后台实测。</p></section>
+<section class="section"><h2>公开来源</h2><ul><li><a href="https://help.tcgplayer.com/hc/en-us/articles/115002358027-Importing-and-Exporting-CSVs-to-Mass-Update-Prices-and-Quantities">TCGplayer 官方帮助：批量库存 CSV 的重复项校验与发布步骤</a></li></ul><p>资料核对：2026 年 12 月 21 日（北京时间）。</p></section>
+</main><footer class="frame"><div>卡牌市场图鉴 <span>独立卡牌市场研究</span></div><nav aria-label="关于资料站"><a href="/library/method.html">研究口径</a><a href="/library/archive.html">原始目录存档</a></nav></footer></body></html>
+
